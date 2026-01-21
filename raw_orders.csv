@@ -1,0 +1,11 @@
+order_id,customer_id,order_date,product_category,quantity,unit_price,order_status,country
+1001,C001,2026-01-03,Electronics,1.0,1200,completed,Australia
+1002,C002,2026-01-03,Home,2.0,85,completed,Australia
+1003,C003,2026-01-04,Fashion,3.0,40,completed,New Zealand
+1004,C004,2026-01-05,Electronics,1.0,1200,cancelled,Australia
+1005,C002,2026-01-06,Home,,85,completed,Australia
+1006,C005,2026-01-07,Fashion,2.0,40,completed,Australia
+1007,C006,2026-01-07,Electronics,1.0,1200,refunded,Australia
+1008,C003,2026-01-08,Home,1.0,85,completed,New Zealand
+1009,C007,2026-01-08,Fashion,4.0,40,completed,Australia
+1010,C001,2026-01-09,Electronics,1.0,1200,completed,Australia
