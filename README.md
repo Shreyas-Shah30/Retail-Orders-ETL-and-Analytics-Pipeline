@@ -4,33 +4,37 @@
 
 This project is a simple ETL example.
 
-The goal is to show how raw data can be ingested, cleaned, transformed and shaped into an analytics-ready dataset.
+The goal is to show how raw data can be ingested, cleaned, transformed and shaped into an analytics-ready dataset. The pipeline output is then visualised in a Power BI report covering revenue trends, category performance and order health.
 
 ---
 
 ## Tools and Technologies
 
-- Python  
-- pandas  
-- Jupyter Notebook  
+- Python
+- pandas
+- Jupyter Notebook
 - SQL
-- CSV files  
+- Power BI
+- CSV files
 
 ---
 
 ## Project Structure
 
-- `raw_orders.csv`  
+- `raw_orders.csv`
   Raw input dataset containing retail order data with some intentional data quality issues.
 
-- `retail_orders_etl.ipynb`  
+- `retail_orders_etl.ipynb`
   Jupyter notebook that performs ingestion, transformation, modelling and basic data quality checks.
 
-- `fact_orders.csv`  
+- `fact_orders.csv`
   Final cleaned and transformed output suitable for analysis or reporting.
 
-- `retail_analytics.sql`  
+- `retail_analytics.sql`
   Example SQL queries that would be run after loading the final dataset into a data warehouse.
+
+- `retail_orders_report.pbix`
+  Power BI report built on top of the fact table. Includes interactive visuals with slicers for country and product category.
 
 ---
 
@@ -38,14 +42,14 @@ The goal is to show how raw data can be ingested, cleaned, transformed and shape
 
 The raw dataset represents simple retail orders and includes:
 
-- Order ID  
-- Customer ID  
-- Order Date  
+- Order ID
+- Customer ID
+- Order Date
 - Product Category
-- Quantity  
+- Quantity
 - Unit Price
-- Order Status 
-- Country   
+- Order Status
+- Country
 
 ---
 
@@ -83,10 +87,28 @@ The raw dataset represents simple retail orders and includes:
 After the ETL process, the final dataset can be loaded into a relational database or data warehouse.
 
 The SQL file contains a few analytical queries, including:
+
 - Revenue by product category
 - Monthly revenue trends
 - Customer spend ranking
 - Basic data quality validation queries
+
+---
+
+## Power BI Report
+
+The `fact_orders.csv` output is connected to a Power BI report that visualises key business metrics. The report includes:
+
+- **Completed Revenue** card showing total revenue from completed orders only, using a DAX measure
+- **Revenue by Product Category** bar chart filtered to completed orders
+- **Completed Revenue by Day** column chart showing daily revenue trends across the order period
+- **Customer Spend Ranking** table sorted by completed revenue descending
+- **Order Status Distribution** donut chart showing the breakdown of completed, cancelled and refunded orders
+- **Slicers** for Country and Product Category to make the report interactive
+
+![Power BI Report](screenshots/powerbi_report.png)
+
+> To open the report, download `retail_orders_report.pbix` and open it in Power BI Desktop.
 
 ---
 
@@ -96,6 +118,7 @@ The SQL file contains a few analytical queries, including:
 - The transformations are kept simple so the logic is easy to read and debug.
 - The final data is stored as a single fact table to keep analysis and queries straightforward.
 - Data quality checks focus on the most important fields to catch issues without adding complexity.
+- The Power BI report is built directly on the fact table output to demonstrate an end-to-end pipeline from raw data through to business reporting.
 
 ---
 
@@ -104,3 +127,4 @@ The SQL file contains a few analytical queries, including:
 - Scaling transformations using Spark
 - Adding automated tests or validation rules
 - Orchestrating the pipeline with a scheduler
+- Connecting Power BI directly to a cloud data warehouse rather than a flat CSV file
